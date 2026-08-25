@@ -1165,7 +1165,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "Calendar + Popover composition with formatted trigger button.",
+      "description": "Calendar + Popover + Input composition with manual date typing.",
       "dependencies": [
         "date-fns",
         "lucide-react"
@@ -1175,6 +1175,7 @@
         "ghaerdi/neonforge/lib-utils",
         "ghaerdi/neonforge/calendar",
         "ghaerdi/neonforge/button",
+        "ghaerdi/neonforge/input",
         "ghaerdi/neonforge/popover"
       ],
       "files": [

@@ -476,8 +476,8 @@
     --success-foreground: oklch(0.985 0.005 40);
     --warning: oklch(0.55 0.14 70);
     --warning-foreground: oklch(0.985 0.005 70);
-    --info: oklch(0.45 0.17 40);
-    --info-foreground: oklch(0.985 0.005 40);
+    --info: oklch(0.4 0.18 250);          /* blue — distinct from success hue */
+    --info-foreground: oklch(0.985 0.005 250);
     --destructive: oklch(0.52 0.25 25);
     --destructive-foreground: oklch(0.985 0.005 15);
 
@@ -486,11 +486,11 @@
     --ring: oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.6);
 
     /* glows · lower alpha reads softer on light */
-    --nf-glow-primary: 0 0 12px oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.35);
-    --nf-glow-destructive: 0 0 12px oklch(0.62 0.26 25 / 0.4);
-    --nf-glow-success: 0 0 12px oklch(0.95 0.21 118 / 0.35);
-    --nf-glow-warning: 0 0 12px oklch(0.82 0.15 70 / 0.35);
-    --nf-glow-info: 0 0 12px oklch(0.87 0.14 230 / 0.4);
+    --nf-glow-primary: 0 0 12px color-mix(in srgb, var(--primary) 35%, transparent);
+    --nf-glow-destructive: 0 0 12px color-mix(in srgb, var(--destructive) 40%, transparent);
+    --nf-glow-success: 0 0 12px color-mix(in srgb, var(--success) 35%, transparent);
+    --nf-glow-warning: 0 0 12px color-mix(in srgb, var(--warning) 35%, transparent);
+    --nf-glow-info: 0 0 12px color-mix(in srgb, var(--info) 40%, transparent);
     --nf-glow-soft: 0 0 10px oklch(0 0 0 / 0.08);
 
     ::selection {
@@ -513,13 +513,13 @@
       text-shadow: 0 1px 0 oklch(0.52 0.25 25 / 0.4);
     }
     .text-glow-success {
-      text-shadow: 0 1px 0 oklch(0.5 0.15 118 / 0.4);
+      text-shadow: 0 1px 0 oklch(0.5 0.16 40 / 0.4);  /* match --success hue */
     }
     .text-glow-warning {
       text-shadow: 0 1px 0 oklch(0.55 0.13 70 / 0.4);
     }
     .text-glow-info {
-      text-shadow: 0 1px 0 oklch(0.5 0.2 230 / 0.4);
+      text-shadow: 0 1px 0 oklch(0.4 0.18 250 / 0.4);  /* match --info blue */
     }
   }
 }

@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { CalendarIcon } from "lucide-react";
-import { format } from "date-fns";
+import { format, parse, isValid } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Calendar } from "@/components/ui/calendar";
 import {
 	Popover,
@@ -13,8 +14,8 @@ import {
 } from "@/components/ui/popover";
 
 /**
- * NEONFORGE date picker — Calendar + Popover composition.
- * Trigger is an outline HUD button showing the formatted selection.
+ * NEONFORGE date picker — Input + Calendar + Popover composition.
+ * Users can type a date manually or pick from the calendar.
  */
 function DatePicker({
 	value,
@@ -31,40 +32,150 @@ function DatePicker({
 	className?: string;
 	align?: "start" | "center" | "end";
 }) {
+	const [open, setOpen] = React.useState(false);
+	const [inputValue, setInputValue] = React.useState("");
+	const [isTyping, setIsTyping] = React.useState(false);
+
+	// Sync input with external value when not typing
+	React.useEffect(() => {
+		if (!isTyping) {
+			setInputValue(value ? format(value, "PPP") : "");
+		}
+	}, [value, isTyping]);
+
+	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const raw = e.target.value;
+		setInputValue(raw);
+		setIsTyping(true);
+
+		// Try parsing common formats
+		const parsed = tryParseDate(raw);
+		if (parsed) {
+			onSelect?.(parsed);
+		}
+	};
+
+	const handleInputBlur = () => {
+		setIsTyping(false);
+		const parsed = tryParseDate(inputValue);
+		if (parsed) {
+			setInputValue(format(parsed, "PPP"));
+			onSelect?.(parsed);
+		} else if (inputValue.trim() === "") {
+			onSelect?.(undefined);
+		} else if (value) {
+			// Revert to last valid value
+			setInputValue(format(value, "PPP"));
+		} else {
+			setInputValue("");
+		}
+	};
+
+	const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+		if (e.key === "Enter") {
+			e.preventDefault();
+			const parsed = tryParseDate(inputValue);
+			if (parsed) {
+				setInputValue(format(parsed, "PPP"));
+				setIsTyping(false);
+				setOpen(false);
+			}
+		}
+		if (e.key === "Escape") {
+			setIsTyping(false);
+			setInputValue(value ? format(value, "PPP") : "");
+			setOpen(false);
+		}
+	};
+
+	const handleCalendarSelect = (date: Date | undefined) => {
+		onSelect?.(date);
+		setIsTyping(false);
+		if (date) {
+			setInputValue(format(date, "PPP"));
+		}
+		setOpen(false);
+	};
+
 	return (
-		<Popover>
-			<PopoverTrigger asChild>
-				<Button
-					variant="outline"
-					disabled={disabled}
-					className={cn(
-						"w-fit justify-start gap-2 font-mono text-sm font-normal",
-						!value && "text-muted-foreground",
-						className,
-					)}
+		<div className={cn("relative inline-flex items-center", className)}>
+			<Input
+				type="text"
+				value={inputValue}
+				onChange={handleInputChange}
+				onBlur={handleInputBlur}
+				onKeyDown={handleInputKeyDown}
+				onFocus={() => {
+					setIsTyping(true);
+					setInputValue(value ? format(value, "PPP") : "");
+				}}
+				placeholder={placeholder}
+				disabled={disabled}
+				className={cn(
+					"w-fit min-w-[10rem] justify-start gap-2 pr-9 font-mono text-sm font-normal",
+					!value && !inputValue && "text-muted-foreground",
+				)}
+			/>
+			<Popover open={open} onOpenChange={setOpen}>
+				<PopoverTrigger asChild>
+					<Button
+						variant="ghost"
+						size="icon"
+						disabled={disabled}
+						className="absolute right-0 top-0 h-full w-9 rounded-l-none hover:bg-transparent"
+					>
+						<CalendarIcon className="size-4 shrink-0 text-muted-foreground hover:text-primary" />
+					</Button>
+				</PopoverTrigger>
+				<PopoverContent
+					align={align}
+					className="w-auto border-glass-border bg-popover/95 p-0 backdrop-blur-2xl"
 				>
-					<CalendarIcon className="size-4 shrink-0 text-primary" />
-					{value ? (
-						format(value, "PPP")
-					) : (
-						<span className="opacity-80">{placeholder}</span>
-					)}
-				</Button>
-			</PopoverTrigger>
-			<PopoverContent
-				align={align}
-				className="w-auto border-glass-border bg-popover/95 p-0 backdrop-blur-2xl"
-			>
-				<Calendar
-					mode="single"
-					selected={value}
-					onSelect={onSelect}
-					autoFocus
-					className="border-0 bg-transparent shadow-none"
-				/>
-			</PopoverContent>
-		</Popover>
+					<Calendar
+						mode="single"
+						selected={value}
+						onSelect={handleCalendarSelect}
+						autoFocus
+						className="border-0 bg-transparent shadow-none"
+					/>
+				</PopoverContent>
+			</Popover>
+		</div>
 	);
+}
+
+/**
+ * Try parsing a string as a date using common formats.
+ */
+function tryParseDate(input: string): Date | undefined {
+	const trimmed = input.trim();
+	if (!trimmed) return undefined;
+
+	const formats = [
+		"PPP", // "April 1st, 2025"
+		"MM/dd/yyyy", // "04/01/2025"
+		"MM-dd-yyyy", // "04-01-2025"
+		"MM.dd.yyyy", // "04.01.2025"
+		"yyyy-MM-dd", // "2025-04-01"
+		"MMM d, yyyy", // "Apr 1, 2025"
+		"M/d/yyyy", // "4/1/2025"
+		"d/M/yyyy", // "1/4/2025"
+	];
+
+	for (const fmt of formats) {
+		try {
+			const parsed = parse(trimmed, fmt, new Date());
+			if (isValid(parsed)) return parsed;
+		} catch {
+			// continue
+		}
+	}
+
+	// Fallback: native Date parsing
+	const native = new Date(trimmed);
+	if (isValid(native)) return native;
+
+	return undefined;
 }
 
 export { DatePicker };
