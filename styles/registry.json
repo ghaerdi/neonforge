@@ -180,6 +180,12 @@
             "--nf-accent-h": "118",
             "--nf-accent-fg-l": "0.17"
           },
+          ":root[data-nf-accent=\"hazard\"]": {
+            "--nf-accent-l": "0.93",
+            "--nf-accent-c": "0.19",
+            "--nf-accent-h": "95",
+            "--nf-accent-fg-l": "0.16"
+          },
           ":root[data-nf-accent=\"violet\"]": {
             "--nf-accent-l": "0.7",
             "--nf-accent-c": "0.2",

@@ -269,7 +269,7 @@ const ACCENT_VALUES: Record<
   OptionValue<"accent">,
   { l: number; c: number; h: number; fg: number }
 > = {
-  hazard: { l: 0.93, c: 0.19, h: 110, fg: 0.16 },
+	hazard: { l: 0.93, c: 0.19, h: 95, fg: 0.16 },
   cyan: { l: 0.87, c: 0.14, h: 230, fg: 0.16 },
   blue: { l: 0.45, c: 0.29, h: 262, fg: 0.95 },
   red: { l: 0.62, c: 0.26, h: 25, fg: 0.985 },
@@ -522,41 +522,126 @@ function styleBlock(sel: PresetSelection): string {
 
 /** Copy-pasteable CSS block for a selection (self-contained, no theme.css needed). */
 export function selectionToCss(sel: PresetSelection): string {
-  const r = resolvedSelection(sel);
-  const base = BASE_VALUES[r.base];
-  const accent = ACCENT_VALUES[r.accent];
-  const chart = CHART_VALUES[r.chart];
-  const body = FONT_BODY_VALUES[r.fontBody];
-  const heading = FONT_BODY_VALUES[r.fontHeading];
-  const shape = SHAPE_VALUES[r.shape];
-  return `:root {
-\t/* genre · non-tweakable tokens */
-\t--nf-genre: ${r.style};
-${styleBlock(sel)}
+	const r = resolvedSelection(sel);
+	const base = BASE_VALUES[r.base];
+	const accent = ACCENT_VALUES[r.accent];
+	const chart = CHART_VALUES[r.chart];
+	const body = FONT_BODY_VALUES[r.fontBody];
+	const heading = FONT_BODY_VALUES[r.fontHeading];
+	const shape = SHAPE_VALUES[r.shape];
 
-\t/* base surface — carbon */
-\t--nf-hue: ${base.h};
-\t--nf-bg-l: ${base.l};
-\t--nf-bg-c: ${base.c};
+	const primary = `oklch(${accent.l} ${accent.c} ${accent.h})`;
+	const primaryFg = `oklch(${accent.fg} 0.03 ${accent.h})`;
+	const h = base.h;
+	const bgL = base.l;
+	const bgC = base.c;
 
-\t/* accent */
-\t--nf-accent-l: ${accent.l};
-\t--nf-accent-c: ${accent.c};
-\t--nf-accent-h: ${accent.h};
-\t--nf-accent-fg-l: ${accent.fg};
+	/* Resolve var(--primary) / var(--nf-hue) inside the genre style block */
+	const genreCss = styleBlock(sel)
+		.replaceAll("var(--primary)", primary)
+		.replaceAll("var(--nf-hue)", String(h));
 
-\t/* chart palette */
-\t--chart-1: oklch(${chart[0].join(" ")});
-\t--chart-2: oklch(${chart[1].join(" ")});
-\t--chart-3: oklch(${chart[2].join(" ")});
-\t--chart-4: oklch(${chart[3].join(" ")});
-\t--chart-5: oklch(${chart[4].join(" ")});
+	return `:root {
+	color-scheme: dark;
 
-\t/* fonts */
-\t--nf-font-heading: ${heading};
-\t--nf-font-body: ${body};
+	/* genre · non-tweakable tokens */
+	--nf-genre: ${r.style};
+	--nf-hue: ${h};
+	--nf-bg-l: ${bgL};
+	--nf-bg-c: ${bgC};
+${genreCss.split("\n").map(l => "\t" + l).join("\n")}
 
-\t/* corner shape */
-${shape}
+	/* primary */
+	--primary: ${primary};
+	--primary-foreground: ${primaryFg};
+
+	/* semantic · feedback colors */
+	--destructive: oklch(0.62 0.26 25);
+	--destructive-foreground: oklch(0.985 0.005 15);
+	--success: oklch(0.72 0.19 40);
+	--success-foreground: oklch(0.985 0.005 40);
+	--warning: oklch(0.82 0.15 70);
+	--warning-foreground: oklch(0.985 0.005 70);
+	--info: oklch(0.62 0.2 40);
+	--info-foreground: oklch(0.985 0.005 40);
+
+	/* structure */
+	--border: oklch(0.93 0.01 ${h} / 0.1);
+	--input: oklch(0.93 0.01 ${h} / 0.13);
+	--ring: oklch(${accent.l} ${accent.c} ${accent.h} / 0.5);
+
+	/* accent axis */
+	--nf-accent-l: ${accent.l};
+	--nf-accent-c: ${accent.c};
+	--nf-accent-h: ${accent.h};
+	--nf-accent-fg-l: ${accent.fg};
+
+	/* chart palette */
+	--chart-1: oklch(${chart[0].join(' ')});
+	--chart-2: oklch(${chart[1].join(' ')});
+	--chart-3: oklch(${chart[2].join(' ')});
+	--chart-4: oklch(${chart[3].join(' ')});
+	--chart-5: oklch(${chart[4].join(' ')});
+
+	/* fonts */
+	--nf-font-heading: ${heading};
+	--nf-font-body: ${body};
+
+	/* corner shape */
+${shape.split('\n').map(l => '\t' + l).join('\n')}
+}
+
+:root[data-nf-mode="light"] {
+	color-scheme: light;
+	--nf-bg-l: 0.9;
+	--nf-bg-c: 0.008;
+	--nf-accent-l: 0.45;
+	--nf-accent-fg-l: 0.96;
+	--primary: oklch(0.45 ${accent.c} ${accent.h});
+	--primary-foreground: oklch(0.96 0.03 ${accent.h});
+
+	--background: color-mix(in srgb, ${primary} 6%, oklch(0.885 0.008 ${h}));
+	--foreground: oklch(0.16 0.015 ${h});
+	--card: color-mix(in srgb, ${primary} 5%, oklch(0.975 0.008 ${h}));
+	--card-foreground: oklch(0.16 0.015 ${h});
+	--popover: color-mix(in srgb, ${primary} 5%, oklch(0.97 0.008 ${h}));
+	--popover-foreground: oklch(0.16 0.015 ${h});
+	--secondary: color-mix(in srgb, ${primary} 6%, oklch(0.94 0.008 ${h}));
+	--secondary-foreground: oklch(0.24 0.015 ${h});
+	--muted: color-mix(in srgb, ${primary} 5%, oklch(0.92 0.008 ${h}));
+	--muted-foreground: oklch(0.4 0.02 ${h});
+	--accent: color-mix(in srgb, ${primary} 6%, oklch(0.93 0.008 ${h}));
+	--accent-foreground: oklch(0.18 0.015 ${h});
+
+	--nf-glass: color-mix(in srgb, ${primary} 4%, oklch(1 0 0 / 0.42));
+	--nf-glass-strong: color-mix(in srgb, ${primary} 6%, oklch(1 0 0 / 0.6));
+	--nf-glass-hover: color-mix(in srgb, ${primary} 8%, oklch(1 0 0 / 0.75));
+	--nf-glass-accent: color-mix(in srgb, ${primary} 7%, oklch(1 0 0 / 0.55));
+	--nf-glass-accent-strong: color-mix(in srgb, ${primary} 10%, oklch(1 0 0 / 0.7));
+	--nf-glass-highlight: oklch(1 0 0 / 0.6);
+	--nf-glass-border: oklch(0 0 0 / 0.12);
+
+	--border: color-mix(in srgb, ${primary} 12%, oklch(0 0 0 / 0.16));
+	--input: color-mix(in srgb, ${primary} 15%, oklch(0 0 0 / 0.22));
+
+	--destructive: oklch(0.48 0.22 25);
+	--destructive-foreground: oklch(0.985 0.005 25);
+	--success: oklch(0.5 0.16 40);
+	--success-foreground: oklch(0.985 0.005 40);
+	--warning: oklch(0.55 0.14 70);
+	--warning-foreground: oklch(0.985 0.005 70);
+	--info: oklch(0.45 0.17 40);
+	--info-foreground: oklch(0.985 0.005 40);
+
+	--nf-grid: oklch(0 0 0 / 0.07);
+	--nf-panel-shadow: 0 3px 10px oklch(0 0 0 / 0.1);
+	--ring: oklch(0.45 ${accent.c} ${accent.h} / 0.6);
+
+	--nf-glow-primary: 0 0 12px color-mix(in srgb, oklch(0.45 ${accent.c} ${accent.h}) 35%, transparent);
+	--nf-glow-destructive: 0 0 12px color-mix(in srgb, oklch(0.48 0.22 25) 40%, transparent);
+	--nf-glow-success: 0 0 12px color-mix(in srgb, oklch(0.5 0.16 40) 35%, transparent);
+	--nf-glow-warning: 0 0 12px color-mix(in srgb, oklch(0.55 0.14 70) 35%, transparent);
+	--nf-glow-info: 0 0 12px color-mix(in srgb, oklch(0.45 0.17 40) 40%, transparent);
+	--nf-glow-soft: 0 0 10px oklch(0 0 0 / 0.08);
 }`;
 }
