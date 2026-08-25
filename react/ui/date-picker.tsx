@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import { CalendarIcon } from "lucide-react";
-import { format, parse, isValid } from "date-fns";
+import { type Locale, format, parse, isValid } from "date-fns";
+import { enUS as enUSLocale } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,10 +17,15 @@ import {
 /**
  * NEONFORGE date picker — Input + Calendar + Popover composition.
  * Users can type a date manually or pick from the calendar.
+ *
+ * Pass a `locale` from `date-fns/locale` for i18n:
+ *   import { es } from "date-fns/locale";
+ *   <DatePicker locale={es} />
  */
 function DatePicker({
 	value,
 	onSelect,
+	locale = enUSLocale,
 	placeholder = "Pick a date",
 	disabled,
 	className,
@@ -27,6 +33,7 @@ function DatePicker({
 }: {
 	value?: Date;
 	onSelect?: (date: Date | undefined) => void;
+	locale?: Locale;
 	placeholder?: string;
 	disabled?: boolean;
 	className?: string;
@@ -36,12 +43,15 @@ function DatePicker({
 	const [inputValue, setInputValue] = React.useState("");
 	const [isTyping, setIsTyping] = React.useState(false);
 
+	const fmt = (date: Date, pattern: string) =>
+		format(date, pattern, { locale });
+
 	// Sync input with external value when not typing
 	React.useEffect(() => {
 		if (!isTyping) {
-			setInputValue(value ? format(value, "PPP") : "");
+			setInputValue(value ? fmt(value, "PPP") : "");
 		}
-	}, [value, isTyping]);
+	}, [value, isTyping, locale]);
 
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const raw = e.target.value;
@@ -59,13 +69,13 @@ function DatePicker({
 		setIsTyping(false);
 		const parsed = tryParseDate(inputValue);
 		if (parsed) {
-			setInputValue(format(parsed, "PPP"));
+			setInputValue(fmt(parsed, "PPP"));
 			onSelect?.(parsed);
 		} else if (inputValue.trim() === "") {
 			onSelect?.(undefined);
 		} else if (value) {
 			// Revert to last valid value
-			setInputValue(format(value, "PPP"));
+			setInputValue(fmt(value, "PPP"));
 		} else {
 			setInputValue("");
 		}
@@ -76,14 +86,14 @@ function DatePicker({
 			e.preventDefault();
 			const parsed = tryParseDate(inputValue);
 			if (parsed) {
-				setInputValue(format(parsed, "PPP"));
+				setInputValue(fmt(parsed, "PPP"));
 				setIsTyping(false);
 				setOpen(false);
 			}
 		}
 		if (e.key === "Escape") {
 			setIsTyping(false);
-			setInputValue(value ? format(value, "PPP") : "");
+			setInputValue(value ? fmt(value, "PPP") : "");
 			setOpen(false);
 		}
 	};
@@ -92,7 +102,7 @@ function DatePicker({
 		onSelect?.(date);
 		setIsTyping(false);
 		if (date) {
-			setInputValue(format(date, "PPP"));
+			setInputValue(fmt(date, "PPP"));
 		}
 		setOpen(false);
 	};
@@ -107,7 +117,7 @@ function DatePicker({
 				onKeyDown={handleInputKeyDown}
 				onFocus={() => {
 					setIsTyping(true);
-					setInputValue(value ? format(value, "PPP") : "");
+					setInputValue(value ? fmt(value, "PPP") : "");
 				}}
 				placeholder={placeholder}
 				disabled={disabled}
@@ -136,6 +146,7 @@ function DatePicker({
 						selected={value}
 						onSelect={handleCalendarSelect}
 						autoFocus
+						locale={locale}
 						className="border-0 bg-transparent shadow-none"
 					/>
 				</PopoverContent>
