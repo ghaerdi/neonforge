@@ -110,14 +110,6 @@ export default function HomePage() {
               </div>
               <div>
                 <p className="font-mono text-2xl font-bold tracking-tight text-foreground">
-                  {COMPONENTS.length}<span className="text-primary">.</span>
-                </p>
-                <p className="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.25em] text-muted-foreground">
-                  v4 catalog parity
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-2xl font-bold tracking-tight text-foreground">
                   5<span className="text-primary">.</span>
                 </p>
                 <p className="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.25em] text-muted-foreground">

@@ -38,6 +38,7 @@ export const GROUPS: { label: string; items: string[] }[] = [
 			"skeleton",
 			"spinner",
 			"typography",
+			"glitch-text",
 		],
 	},
 	{
