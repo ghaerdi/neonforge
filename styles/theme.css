@@ -247,11 +247,31 @@
     --warning: oklch(0.62 0.26 25);
     --info: oklch(0.95 0.21 118);
   }
+  :root[data-nf-semantic="hazard"][data-nf-mode="light"] {
+    --destructive: oklch(0.4 0.16 285);      /* deep violet */
+    --destructive-foreground: oklch(0.985 0.005 285);
+    --success: oklch(0.42 0.14 230);          /* deep cyan */
+    --success-foreground: oklch(0.985 0.005 230);
+    --warning: oklch(0.45 0.22 25);           /* deep red */
+    --warning-foreground: oklch(0.985 0.005 25);
+    --info: oklch(0.42 0.18 118);             /* deep acid green */
+    --info-foreground: oklch(0.985 0.005 118);
+  }
   :root[data-nf-semantic="cyber"] {
     --destructive: oklch(0.75 0.25 330);
     --success: oklch(0.87 0.14 230);
     --warning: oklch(0.7 0.2 300);
     --info: oklch(0.45 0.29 262);
+  }
+  :root[data-nf-semantic="cyber"][data-nf-mode="light"] {
+    --destructive: oklch(0.45 0.22 330);     /* deep magenta */
+    --destructive-foreground: oklch(0.985 0.005 330);
+    --success: oklch(0.42 0.14 230);         /* deep cyan */
+    --success-foreground: oklch(0.985 0.005 230);
+    --warning: oklch(0.42 0.18 300);         /* deep purple */
+    --warning-foreground: oklch(0.985 0.005 300);
+    --info: oklch(0.38 0.22 262);            /* deep blue */
+    --info-foreground: oklch(0.985 0.005 262);
   }
   :root[data-nf-semantic="acid"] {
     --destructive: oklch(0.9 0.13 145);
@@ -259,17 +279,47 @@
     --warning: oklch(0.93 0.19 110);
     --info: oklch(0.95 0.21 118);
   }
+  :root[data-nf-semantic="acid"][data-nf-mode="light"] {
+    --destructive: oklch(0.42 0.13 145);     /* deep lime */
+    --destructive-foreground: oklch(0.985 0.005 145);
+    --success: oklch(0.42 0.14 230);         /* deep cyan */
+    --success-foreground: oklch(0.985 0.005 230);
+    --warning: oklch(0.45 0.16 110);         /* deep hazard yellow */
+    --warning-foreground: oklch(0.985 0.005 110);
+    --info: oklch(0.42 0.18 118);            /* deep acid green */
+    --info-foreground: oklch(0.985 0.005 118);
+  }
   :root[data-nf-semantic="ember"] {
     --destructive: oklch(0.62 0.26 25);
     --success: oklch(0.72 0.19 40);
     --warning: oklch(0.82 0.15 70);
     --info: oklch(0.62 0.2 40);
   }
+  :root[data-nf-semantic="ember"][data-nf-mode="light"] {
+    --destructive: oklch(0.45 0.22 25);      /* deep red */
+    --destructive-foreground: oklch(0.985 0.005 25);
+    --success: oklch(0.5 0.16 40);           /* deep orange */
+    --success-foreground: oklch(0.985 0.005 40);
+    --warning: oklch(0.5 0.14 70);           /* deep amber */
+    --warning-foreground: oklch(0.985 0.005 70);
+    --info: oklch(0.45 0.16 40);             /* deep ember */
+    --info-foreground: oklch(0.985 0.005 40);
+  }
   :root[data-nf-semantic="neon"] {
     --destructive: oklch(0.75 0.25 330);
     --success: oklch(0.87 0.14 230);
     --warning: oklch(0.93 0.19 110);
     --info: oklch(0.9 0.13 145);
+  }
+  :root[data-nf-semantic="neon"][data-nf-mode="light"] {
+    --destructive: oklch(0.45 0.22 330);     /* deep magenta */
+    --destructive-foreground: oklch(0.985 0.005 330);
+    --success: oklch(0.42 0.14 230);         /* deep cyan */
+    --success-foreground: oklch(0.985 0.005 230);
+    --warning: oklch(0.45 0.16 110);         /* deep hazard yellow */
+    --warning-foreground: oklch(0.985 0.005 110);
+    --info: oklch(0.42 0.13 145);            /* deep neon green */
+    --info-foreground: oklch(0.985 0.005 145);
   }
 
   /* ── FONT SELECTORS ──────────────────────────────────────────────────────
@@ -470,16 +520,8 @@
     --border: color-mix(in srgb, var(--primary) 12%, oklch(0 0 0 / 0.16));
     --input: color-mix(in srgb, var(--primary) 15%, oklch(0 0 0 / 0.22));
 
-    /* semantic · deepen all semantic accents so badge/button text reaches
-       >=4.5:1 on light (the dark-theme values wash out to 1.7-3.8:1 here). */
-    --success: oklch(0.5 0.16 40);
-    --success-foreground: oklch(0.985 0.005 40);
-    --warning: oklch(0.55 0.14 70);
-    --warning-foreground: oklch(0.985 0.005 70);
-    --info: oklch(0.4 0.18 250);          /* blue — distinct from success hue */
-    --info-foreground: oklch(0.985 0.005 250);
-    --destructive: oklch(0.52 0.25 25);
-    --destructive-foreground: oklch(0.985 0.005 15);
+    /* semantic palettes are per-preset — each defines its own light variant
+       via [data-nf-semantic=X][data-nf-mode=light] blocks below. */
 
     --nf-grid: oklch(0 0 0 / 0.07);            /* dark grid lines on light */
     --nf-panel-shadow: 0 3px 10px oklch(0 0 0 / 0.1);
@@ -510,16 +552,16 @@
       text-shadow: 0 1px 0 oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.35);
     }
     .text-glow-destructive {
-      text-shadow: 0 1px 0 oklch(0.52 0.25 25 / 0.4);
+      text-shadow: 0 1px 0 oklch(from var(--destructive) l c h / 0.4);
     }
     .text-glow-success {
-      text-shadow: 0 1px 0 oklch(0.5 0.16 40 / 0.4);  /* match --success hue */
+      text-shadow: 0 1px 0 oklch(from var(--success) l c h / 0.4);
     }
     .text-glow-warning {
-      text-shadow: 0 1px 0 oklch(0.55 0.13 70 / 0.4);
+      text-shadow: 0 1px 0 oklch(from var(--warning) l c h / 0.4);
     }
     .text-glow-info {
-      text-shadow: 0 1px 0 oklch(0.4 0.18 250 / 0.4);  /* match --info blue */
+      text-shadow: 0 1px 0 oklch(from var(--info) l c h / 0.4);
     }
   }
 }

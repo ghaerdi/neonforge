@@ -253,11 +253,31 @@
             "--warning": "oklch(0.62 0.26 25)",
             "--info": "oklch(0.95 0.21 118)"
           },
+          ":root[data-nf-semantic=\"hazard\"][data-nf-mode=\"light\"]": {
+            "--destructive": "oklch(0.4 0.16 285)",
+            "--destructive-foreground": "oklch(0.985 0.005 285)",
+            "--success": "oklch(0.42 0.14 230)",
+            "--success-foreground": "oklch(0.985 0.005 230)",
+            "--warning": "oklch(0.45 0.22 25)",
+            "--warning-foreground": "oklch(0.985 0.005 25)",
+            "--info": "oklch(0.42 0.18 118)",
+            "--info-foreground": "oklch(0.985 0.005 118)"
+          },
           ":root[data-nf-semantic=\"cyber\"]": {
             "--destructive": "oklch(0.75 0.25 330)",
             "--success": "oklch(0.87 0.14 230)",
             "--warning": "oklch(0.7 0.2 300)",
             "--info": "oklch(0.45 0.29 262)"
+          },
+          ":root[data-nf-semantic=\"cyber\"][data-nf-mode=\"light\"]": {
+            "--destructive": "oklch(0.45 0.22 330)",
+            "--destructive-foreground": "oklch(0.985 0.005 330)",
+            "--success": "oklch(0.42 0.14 230)",
+            "--success-foreground": "oklch(0.985 0.005 230)",
+            "--warning": "oklch(0.42 0.18 300)",
+            "--warning-foreground": "oklch(0.985 0.005 300)",
+            "--info": "oklch(0.38 0.22 262)",
+            "--info-foreground": "oklch(0.985 0.005 262)"
           },
           ":root[data-nf-semantic=\"acid\"]": {
             "--destructive": "oklch(0.9 0.13 145)",
@@ -265,17 +285,47 @@
             "--warning": "oklch(0.93 0.19 110)",
             "--info": "oklch(0.95 0.21 118)"
           },
+          ":root[data-nf-semantic=\"acid\"][data-nf-mode=\"light\"]": {
+            "--destructive": "oklch(0.42 0.13 145)",
+            "--destructive-foreground": "oklch(0.985 0.005 145)",
+            "--success": "oklch(0.42 0.14 230)",
+            "--success-foreground": "oklch(0.985 0.005 230)",
+            "--warning": "oklch(0.45 0.16 110)",
+            "--warning-foreground": "oklch(0.985 0.005 110)",
+            "--info": "oklch(0.42 0.18 118)",
+            "--info-foreground": "oklch(0.985 0.005 118)"
+          },
           ":root[data-nf-semantic=\"ember\"]": {
             "--destructive": "oklch(0.62 0.26 25)",
             "--success": "oklch(0.72 0.19 40)",
             "--warning": "oklch(0.82 0.15 70)",
             "--info": "oklch(0.62 0.2 40)"
           },
+          ":root[data-nf-semantic=\"ember\"][data-nf-mode=\"light\"]": {
+            "--destructive": "oklch(0.45 0.22 25)",
+            "--destructive-foreground": "oklch(0.985 0.005 25)",
+            "--success": "oklch(0.5 0.16 40)",
+            "--success-foreground": "oklch(0.985 0.005 40)",
+            "--warning": "oklch(0.5 0.14 70)",
+            "--warning-foreground": "oklch(0.985 0.005 70)",
+            "--info": "oklch(0.45 0.16 40)",
+            "--info-foreground": "oklch(0.985 0.005 40)"
+          },
           ":root[data-nf-semantic=\"neon\"]": {
             "--destructive": "oklch(0.75 0.25 330)",
             "--success": "oklch(0.87 0.14 230)",
             "--warning": "oklch(0.93 0.19 110)",
             "--info": "oklch(0.9 0.13 145)"
+          },
+          ":root[data-nf-semantic=\"neon\"][data-nf-mode=\"light\"]": {
+            "--destructive": "oklch(0.45 0.22 330)",
+            "--destructive-foreground": "oklch(0.985 0.005 330)",
+            "--success": "oklch(0.42 0.14 230)",
+            "--success-foreground": "oklch(0.985 0.005 230)",
+            "--warning": "oklch(0.45 0.16 110)",
+            "--warning-foreground": "oklch(0.985 0.005 110)",
+            "--info": "oklch(0.42 0.13 145)",
+            "--info-foreground": "oklch(0.985 0.005 145)"
           },
           ":root[data-nf-font-body=\"inter\"]": {
             "--nf-font-body": "\"Inter\" , ui-sans-serif, system-ui, sans-serif"
@@ -395,7 +445,7 @@
             "--ring": "oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.3)"
           },
           ":root[data-nf-mode=\"light\"]": {
-            "color-scheme: light; --nf-bg-l: 0.9; --nf-bg-c: 0.008; --nf-accent-l: 0.45; --nf-accent-fg-l: 0.96; --background: color-mix(in srgb, var(--primary) 6%, oklch(0.885 var(--nf-bg-c) var(--nf-hue))); --foreground: oklch(0.16 0.015 var(--nf-hue)); --card: color-mix(in srgb, var(--primary) 5%, oklch(0.975 var(--nf-bg-c) var(--nf-hue))); --card-foreground: oklch(0.16 0.015 var(--nf-hue)); --popover: color-mix(in srgb, var(--primary) 5%, oklch(0.97 var(--nf-bg-c) var(--nf-hue))); --popover-foreground: oklch(0.16 0.015 var(--nf-hue)); --secondary: color-mix(in srgb, var(--primary) 6%, oklch(0.94 var(--nf-bg-c) var(--nf-hue))); --secondary-foreground: oklch(0.24 0.015 var(--nf-hue)); --muted: color-mix(in srgb, var(--primary) 5%, oklch(0.92 var(--nf-bg-c) var(--nf-hue))); --muted-foreground: oklch(0.4 0.02 var(--nf-hue)); --accent: color-mix(in srgb, var(--primary) 6%, oklch(0.93 var(--nf-bg-c) var(--nf-hue))); --accent-foreground: oklch(0.18 0.015 var(--nf-hue)); --nf-glass: color-mix(in srgb, var(--primary) 4%, oklch(1 0 0 / 0.42)); --nf-glass-strong: color-mix(in srgb, var(--primary) 6%, oklch(1 0 0 / 0.6)); --nf-glass-hover: color-mix(in srgb, var(--primary) 8%, oklch(1 0 0 / 0.75)); --nf-glass-accent: color-mix(in srgb, var(--primary) 7%, oklch(1 0 0 / 0.55)); --nf-glass-accent-strong: color-mix(in srgb, var(--primary) 10%, oklch(1 0 0 / 0.7)); --nf-glass-highlight: oklch(1 0 0 / 0.6); --nf-glass-border: oklch(0 0 0 / 0.12); --border: color-mix(in srgb, var(--primary) 12%, oklch(0 0 0 / 0.16)); --input: color-mix(in srgb, var(--primary) 15%, oklch(0 0 0 / 0.22)); --success: oklch(0.5 0.16 40); --success-foreground: oklch(0.985 0.005 40); --warning: oklch(0.55 0.14 70); --warning-foreground: oklch(0.985 0.005 70); --info: oklch(0.4 0.18 250); --info-foreground: oklch(0.985 0.005 250); --destructive: oklch(0.52 0.25 25); --destructive-foreground: oklch(0.985 0.005 15); --nf-grid: oklch(0 0 0 / 0.07); --nf-panel-shadow: 0 3px 10px oklch(0 0 0 / 0.1); --ring: oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.6); --nf-glow-primary: 0 0 12px color-mix(in srgb, var(--primary) 35%, transparent); --nf-glow-destructive: 0 0 12px color-mix(in srgb, var(--destructive) 40%, transparent); --nf-glow-success: 0 0 12px color-mix(in srgb, var(--success) 35%, transparent); --nf-glow-warning: 0 0 12px color-mix(in srgb, var(--warning) 35%, transparent); --nf-glow-info: 0 0 12px color-mix(in srgb, var(--info) 40%, transparent); --nf-glow-soft: 0 0 10px oklch(0 0 0 / 0.08); ::selection": {
+            "color-scheme: light; --nf-bg-l: 0.9; --nf-bg-c: 0.008; --nf-accent-l: 0.45; --nf-accent-fg-l: 0.96; --background: color-mix(in srgb, var(--primary) 6%, oklch(0.885 var(--nf-bg-c) var(--nf-hue))); --foreground: oklch(0.16 0.015 var(--nf-hue)); --card: color-mix(in srgb, var(--primary) 5%, oklch(0.975 var(--nf-bg-c) var(--nf-hue))); --card-foreground: oklch(0.16 0.015 var(--nf-hue)); --popover: color-mix(in srgb, var(--primary) 5%, oklch(0.97 var(--nf-bg-c) var(--nf-hue))); --popover-foreground: oklch(0.16 0.015 var(--nf-hue)); --secondary: color-mix(in srgb, var(--primary) 6%, oklch(0.94 var(--nf-bg-c) var(--nf-hue))); --secondary-foreground: oklch(0.24 0.015 var(--nf-hue)); --muted: color-mix(in srgb, var(--primary) 5%, oklch(0.92 var(--nf-bg-c) var(--nf-hue))); --muted-foreground: oklch(0.4 0.02 var(--nf-hue)); --accent: color-mix(in srgb, var(--primary) 6%, oklch(0.93 var(--nf-bg-c) var(--nf-hue))); --accent-foreground: oklch(0.18 0.015 var(--nf-hue)); --nf-glass: color-mix(in srgb, var(--primary) 4%, oklch(1 0 0 / 0.42)); --nf-glass-strong: color-mix(in srgb, var(--primary) 6%, oklch(1 0 0 / 0.6)); --nf-glass-hover: color-mix(in srgb, var(--primary) 8%, oklch(1 0 0 / 0.75)); --nf-glass-accent: color-mix(in srgb, var(--primary) 7%, oklch(1 0 0 / 0.55)); --nf-glass-accent-strong: color-mix(in srgb, var(--primary) 10%, oklch(1 0 0 / 0.7)); --nf-glass-highlight: oklch(1 0 0 / 0.6); --nf-glass-border: oklch(0 0 0 / 0.12); --border: color-mix(in srgb, var(--primary) 12%, oklch(0 0 0 / 0.16)); --input: color-mix(in srgb, var(--primary) 15%, oklch(0 0 0 / 0.22)); --nf-grid: oklch(0 0 0 / 0.07); --nf-panel-shadow: 0 3px 10px oklch(0 0 0 / 0.1); --ring: oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.6); --nf-glow-primary: 0 0 12px color-mix(in srgb, var(--primary) 35%, transparent); --nf-glow-destructive: 0 0 12px color-mix(in srgb, var(--destructive) 40%, transparent); --nf-glow-success: 0 0 12px color-mix(in srgb, var(--success) 35%, transparent); --nf-glow-warning: 0 0 12px color-mix(in srgb, var(--warning) 35%, transparent); --nf-glow-info: 0 0 12px color-mix(in srgb, var(--info) 40%, transparent); --nf-glow-soft: 0 0 10px oklch(0 0 0 / 0.08); ::selection": {
               "color": "var(--foreground)"
             },
             "*::-webkit-scrollbar-thumb": {
@@ -408,16 +458,16 @@
               "text-shadow": "0 1px 0 oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.35)"
             },
             ".text-glow-destructive": {
-              "text-shadow": "0 1px 0 oklch(0.52 0.25 25 / 0.4)"
+              "text-shadow": "0 1px 0 oklch(from var(--destructive) l c h / 0.4)"
             },
             ".text-glow-success": {
-              "text-shadow": "0 1px 0 oklch(0.5 0.16 40 / 0.4)"
+              "text-shadow": "0 1px 0 oklch(from var(--success) l c h / 0.4)"
             },
             ".text-glow-warning": {
-              "text-shadow": "0 1px 0 oklch(0.55 0.13 70 / 0.4)"
+              "text-shadow": "0 1px 0 oklch(from var(--warning) l c h / 0.4)"
             },
             ".text-glow-info": {
-              "text-shadow": "0 1px 0 oklch(0.4 0.18 250 / 0.4)"
+              "text-shadow": "0 1px 0 oklch(from var(--info) l c h / 0.4)"
             }
           },
           "*": {
