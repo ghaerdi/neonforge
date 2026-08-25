@@ -520,8 +520,17 @@
     --border: color-mix(in srgb, var(--primary) 12%, oklch(0 0 0 / 0.16));
     --input: color-mix(in srgb, var(--primary) 15%, oklch(0 0 0 / 0.22));
 
-    /* semantic palettes are per-preset — each defines its own light variant
-       via [data-nf-semantic=X][data-nf-mode=light] blocks below. */
+    /* semantic · default :root palette gets light variants here.
+       Per-preset palettes (hazard/cyber/acid/ember/neon) override via
+       [data-nf-semantic=X][data-nf-mode=light] blocks after this. */
+    --destructive: oklch(0.48 0.22 25);
+    --destructive-foreground: oklch(0.985 0.005 25);
+    --success: oklch(0.5 0.16 40);
+    --success-foreground: oklch(0.985 0.005 40);
+    --warning: oklch(0.55 0.14 70);
+    --warning-foreground: oklch(0.985 0.005 70);
+    --info: oklch(0.45 0.17 40);
+    --info-foreground: oklch(0.985 0.005 40);
 
     --nf-grid: oklch(0 0 0 / 0.07);            /* dark grid lines on light */
     --nf-panel-shadow: 0 3px 10px oklch(0 0 0 / 0.1);
