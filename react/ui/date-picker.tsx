@@ -30,6 +30,7 @@ function DatePicker({
 	disabled,
 	className,
 	align = "start",
+	monthFormat = "short",
 }: {
 	value?: Date;
 	onSelect?: (date: Date | undefined) => void;
@@ -38,6 +39,7 @@ function DatePicker({
 	disabled?: boolean;
 	className?: string;
 	align?: "start" | "center" | "end";
+	monthFormat?: Intl.DateTimeFormatOptions["month"];
 }) {
 	const [open, setOpen] = React.useState(false);
 	const [inputValue, setInputValue] = React.useState("");
@@ -147,6 +149,7 @@ function DatePicker({
 						onSelect={handleCalendarSelect}
 						autoFocus
 						locale={locale}
+						monthFormat={monthFormat}
 						className="border-0 bg-transparent shadow-none"
 					/>
 				</PopoverContent>
