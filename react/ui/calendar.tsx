@@ -19,13 +19,15 @@ function Calendar({
 	className,
 	classNames,
 	showOutsideDays = true,
+	monthFormat = "short",
 	captionLayout = "dropdown",
 	buttonVariant = "ghost",
 	formatters,
 	components,
 	...props
 }: React.ComponentProps<typeof DayPicker> & {
-	buttonVariant?: React.ComponentProps<typeof Button>["variant"];
+buttonVariant?: React.ComponentProps<typeof Button>["variant"];
+	monthFormat?: Intl.DateTimeFormatOptions["month"];
 }) {
 	return (
 		<DayPicker
@@ -36,8 +38,8 @@ function Calendar({
 			)}
 			captionLayout={captionLayout}
 			formatters={{
-				formatMonthDropdown: (date, options) =>
-					date.toLocaleString(options?.locale?.code ?? "default", { month: "short" }),
+				formatMonthDropdown: (date, dateLib) =>
+					date.toLocaleString(dateLib?.options?.locale?.code ?? "default", { month: monthFormat }),
 				formatYearDropdown: (date) => String(date.getFullYear()),
 				...formatters,
 			}}
