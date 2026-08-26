@@ -28,6 +28,9 @@ function DatePicker({
 	locale = enUSLocale,
 	placeholder = "Pick a date",
 	disabled,
+	calendarDisabled,
+	startMonth,
+	endMonth,
 	className,
 	align = "start",
 	monthFormat = "short",
@@ -37,6 +40,9 @@ function DatePicker({
 	locale?: Locale;
 	placeholder?: string;
 	disabled?: boolean;
+	calendarDisabled?: React.ComponentProps<typeof Calendar>["disabled"];
+	startMonth?: Date;
+	endMonth?: Date;
 	className?: string;
 	align?: "start" | "center" | "end";
 	monthFormat?: Intl.DateTimeFormatOptions["month"];
@@ -150,6 +156,9 @@ function DatePicker({
 						autoFocus
 						locale={locale}
 						monthFormat={monthFormat}
+						disabled={calendarDisabled}
+						startMonth={startMonth}
+						endMonth={endMonth}
 						className="border-0 bg-transparent shadow-none"
 					/>
 				</PopoverContent>
