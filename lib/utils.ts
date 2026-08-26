@@ -1,8 +1,8 @@
-import { clsx, type ClassValue } from "clsx";
+import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
-	return twMerge(clsx(inputs));
+  return twMerge(clsx(inputs));
 }
 
 /* ── corner-clip (cyberpunk diagonal carve) helpers ─────────────────────────
@@ -19,29 +19,29 @@ export type Clip = "diag" | "diag-inv" | "tl" | "tr" | "bl" | "br" | "none";
 type Poly = (cut: number) => string;
 
 const DIAG_POLY: Poly = (c) =>
-	`polygon(0 ${c}rem, ${c}rem 0, 100% 0, 100% calc(100% - ${c}rem), calc(100% - ${c}rem) 100%, 0 100%)`;
+  `polygon(0 ${c}rem, ${c}rem 0, 100% 0, 100% calc(100% - ${c}rem), calc(100% - ${c}rem) 100%, 0 100%)`;
 const DIAG_INV_POLY: Poly = (c) =>
-	`polygon(0 0, calc(100% - ${c}rem) 0, 100% ${c}rem, 100% 100%, ${c}rem 100%, 0 calc(100% - ${c}rem))`;
+  `polygon(0 0, calc(100% - ${c}rem) 0, 100% ${c}rem, 100% 100%, ${c}rem 100%, 0 calc(100% - ${c}rem))`;
 const TL_POLY: Poly = (c) =>
-	`polygon(0 ${c}rem, ${c}rem 0, 100% 0, 100% 100%, 0 100%)`;
+  `polygon(0 ${c}rem, ${c}rem 0, 100% 0, 100% 100%, 0 100%)`;
 const TR_POLY: Poly = (c) =>
-	`polygon(0 0, calc(100% - ${c}rem) 0, 100% ${c}rem, 100% 100%, 0 100%)`;
+  `polygon(0 0, calc(100% - ${c}rem) 0, 100% ${c}rem, 100% 100%, 0 100%)`;
 const BL_POLY: Poly = (c) =>
-	`polygon(0 0, 100% 0, 100% 100%, ${c}rem 100%, 0 calc(100% - ${c}rem))`;
+  `polygon(0 0, 100% 0, 100% 100%, ${c}rem 100%, 0 calc(100% - ${c}rem))`;
 const BR_POLY: Poly = (c) =>
-	`polygon(0 0, 100% 0, 100% calc(100% - ${c}rem), calc(100% - ${c}rem) 100%, 0 100%)`;
+  `polygon(0 0, 100% 0, 100% calc(100% - ${c}rem), calc(100% - ${c}rem) 100%, 0 100%)`;
 
 const CLIP_POLYS: Record<Exclude<Clip, "none">, Poly> = {
-	diag: DIAG_POLY,
-	"diag-inv": DIAG_INV_POLY,
-	tl: TL_POLY,
-	tr: TR_POLY,
-	bl: BL_POLY,
-	br: BR_POLY,
+  diag: DIAG_POLY,
+  "diag-inv": DIAG_INV_POLY,
+  tl: TL_POLY,
+  tr: TR_POLY,
+  bl: BL_POLY,
+  br: BR_POLY,
 };
 
 /** Inline `clipPath` string for a corner-clip + cut (rem). */
 export function clipPath(clip: Clip, cut: number): string | undefined {
-	if (clip === "none") return undefined;
-	return CLIP_POLYS[clip](cut);
+  if (clip === "none") return undefined;
+  return CLIP_POLYS[clip](cut);
 }

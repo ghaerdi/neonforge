@@ -10,18 +10,18 @@ aesthetic) with a **Next.js showcase app** in `nextjs/`. Components live in
 
 ## Layout
 
-| Path | Role |
-| --- | --- |
-| `registry.json` | Root registry — an `include` collection aggregating the nested registries |
-| `react/registry.json` | Library of ~63 `registry:ui` component items |
-| `react/ui/*.tsx` | Component source (single source of truth) |
-| `lib/utils.ts` | `cn()` helper (clsx + tailwind-merge) |
-| `styles/theme.css` | Design tokens + utilities (single source of truth for the style item) |
-| `styles/registry.json` | **GENERATED** — `registry:style` item parsed from `theme.css` |
-| `lib/registry.json` | `registry:lib` item — `lib-utils` |
-| `public/r/*.json` | **GENERATED** flattened shadcn build output (gitignored) |
+| Path                         | Role                                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------------------- |
+| `registry.json`              | Root registry — an `include` collection aggregating the nested registries              |
+| `react/registry.json`        | Library of ~63 `registry:ui` component items                                           |
+| `react/ui/*.tsx`             | Component source (single source of truth)                                              |
+| `lib/utils.ts`               | `cn()` helper (clsx + tailwind-merge)                                                  |
+| `styles/theme.css`           | Design tokens + utilities (single source of truth for the style item)                  |
+| `styles/registry.json`       | **GENERATED** — `registry:style` item parsed from `theme.css`                          |
+| `lib/registry.json`          | `registry:lib` item — `lib-utils`                                                      |
+| `public/r/*.json`            | **GENERATED** flattened shadcn build output (gitignored)                               |
 | `scripts/build-registry.mjs` | Parses `theme.css` → writes `styles/registry.json` → runs `shadcn build` → `public/r/` |
-| `nextjs/` | Next.js showcase app (the docs/demo site) |
+| `nextjs/`                    | Next.js showcase app (the docs/demo site)                                              |
 
 ## Build & test commands
 
@@ -71,8 +71,8 @@ it, not deno-lint, for import/type correctness.
 - No `--danger` token — use `--destructive` / `--success` / `--warning` /
   `--info`. Chart palette = `--chart-1..5`.
 - Widget titles are semantic headings (`<h3>`), not raw divs.
-- Maschboard gallery in `CreateShowcase.tsx` uses pure-CSS masonry (`columns-*`);
-  no measurement JS.
+- Maschboard gallery in `CreateShowcase.tsx` uses pure-CSS masonry
+  (`columns-*`); no measurement JS.
 
 ## Registry wiring
 
@@ -85,8 +85,8 @@ it, not deno-lint, for import/type correctness.
 ## Testing
 
 Vitest suite lives in `nextjs/src/**/*.test.ts(x)`. Unit tests cover the preset
-codec, theme-store logic, and registry integrity. See `package.json` / `deno.json`
-for the `test` task.
+codec, theme-store logic, and registry integrity. See `package.json` /
+`deno.json` for the `test` task.
 
 ## Git & cleanliness
 

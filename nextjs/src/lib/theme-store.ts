@@ -6,7 +6,7 @@
  * persisted in the browser. This module produces the token <override> block
  * for a selection so a user can theme a project by hand.
  */
-import { selectionToCss, type PresetSelection } from "./presets";
+import { type PresetSelection, selectionToCss } from "./presets";
 
 /**
  * Build + download a CSS token block for the given selection.
@@ -19,24 +19,25 @@ import { selectionToCss, type PresetSelection } from "./presets";
  */
 /** Trigger a browser download of the CSS file. Failures are ignorable by design. */
 function saveCssFile(content: string): void {
-	try {
-		const blob = new Blob([content], { type: "text/css" });
-		const url = URL.createObjectURL(blob);
-		const a = document.createElement("a");
-		a.href = url;
-		a.download = "theme-neonforge.css";
-		document.body.appendChild(a);
-		a.click();
-		a.remove();
-		URL.revokeObjectURL(url);
-	} catch {
-		/* ignore download failures */
-	}
+  try {
+    const blob = new Blob([content], { type: "text/css" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "theme-neonforge.css";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch {
+    /* ignore download failures */
+  }
 }
 
 export function downloadThemeCss(sel: PresetSelection): string {
-	const css = selectionToCss(sel);
-	const content = `/* neonforge preset token override — generated from the Create page. */
+  const css = selectionToCss(sel);
+  const content =
+    `/* neonforge preset token override — generated from the Create page. */
 /* NOT a standalone theme: it only retunes custom properties. */
 /*
  * To apply it:
@@ -47,6 +48,6 @@ export function downloadThemeCss(sel: PresetSelection): string {
  */
 ${css}
 `;
-	saveCssFile(content);
-	return content;
+  saveCssFile(content);
+  return content;
 }

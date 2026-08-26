@@ -40,9 +40,9 @@
     color-scheme: dark;
 
     /* ── base surface · industrial carbon (hue-driven) ─────────────── */
-    --nf-hue: 262;                 /* surface hue — void (matches streetkid default) */
-    --nf-bg-l: 0.12;               /* background lightness */
-    --nf-bg-c: 0.02;              /* background chroma */
+    --nf-hue: 262; /* surface hue — void (matches streetkid default) */
+    --nf-bg-l: 0.12; /* background lightness */
+    --nf-bg-c: 0.02; /* background chroma */
 
     --background: color-mix(in srgb, var(--primary) 9%, oklch(var(--nf-bg-l) var(--nf-bg-c) var(--nf-hue)));
     --foreground: oklch(0.93 0.01 var(--nf-hue));
@@ -58,28 +58,28 @@
     --accent-foreground: oklch(0.95 0.012 var(--nf-hue));
 
     /* ── neon accents · cyberpunk × hermes (accent-driven) ─────────── */
-    --nf-accent-l: 0.87;           /* electric cyan (matches data-nf-accent="cyan") */
+    --nf-accent-l: 0.87; /* electric cyan (matches data-nf-accent="cyan") */
     --nf-accent-c: 0.14;
     --nf-accent-h: 230;
-    --nf-accent-fg-l: 0.16;        /* primary-foreground L (dark fg on light accents) */
+    --nf-accent-fg-l: 0.16; /* primary-foreground L (dark fg on light accents) */
     --primary: oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h));
     --primary-foreground: oklch(var(--nf-accent-fg-l) 0.03 var(--nf-accent-h));
-    --destructive: oklch(0.62 0.26 25);      /* hot red       · #ff2a4d */
+    --destructive: oklch(0.62 0.26 25); /* hot red       · #ff2a4d */
     --destructive-foreground: oklch(0.985 0.005 15);
-    --success: oklch(0.72 0.19 40);         /* molten orange (matches data-nf-semantic="ember") */
+    --success: oklch(0.72 0.19 40); /* molten orange (matches data-nf-semantic="ember") */
     --success-foreground: oklch(0.985 0.005 40);
-    --warning: oklch(0.82 0.15 70);          /* amber */
+    --warning: oklch(0.82 0.15 70); /* amber */
     --warning-foreground: oklch(0.18 0.04 70);
-    --info: oklch(0.62 0.2 40);              /* ember */
+    --info: oklch(0.62 0.2 40); /* ember */
     --info-foreground: oklch(0.985 0.005 40);
-    --nf-blue: oklch(0.45 0.29 262);         /* hermes blue   · #0000f2 */
+    --nf-blue: oklch(0.45 0.29 262); /* hermes blue   · #0000f2 */
 
     /* ── chart palette · shadcn-compatible --chart-1..5 ────────────── */
-    --chart-1: oklch(0.72 0.19 40);         /* ember · molten orange (matches data-nf-chart="ember") */
-    --chart-2: oklch(0.8 0.15 80);          /* amber */
-    --chart-3: oklch(0.62 0.26 25);         /* hot red */
-    --chart-4: oklch(0.75 0.2 65);          /* ember gold */
-    --chart-5: oklch(0.5 0.18 20);          /* rust */
+    --chart-1: oklch(0.72 0.19 40); /* ember · molten orange (matches data-nf-chart="ember") */
+    --chart-2: oklch(0.8 0.15 80); /* amber */
+    --chart-3: oklch(0.62 0.26 25); /* hot red */
+    --chart-4: oklch(0.75 0.2 65); /* ember gold */
+    --chart-5: oklch(0.5 0.18 20); /* rust */
 
     /* ── structure ─────────────────────────────────────────────────── */
     --border: oklch(0.93 0.01 var(--nf-hue) / 0.1);
@@ -96,7 +96,7 @@
     --nf-glass-accent-strong: color-mix(in srgb, var(--primary) 20%, oklch(1 0 0 / 0.14));
     --nf-glass-highlight: oklch(1 0 0 / 0.08);
     --nf-panel-shadow: 0 2px 8px oklch(0 0 0 / 0.15);
-    --nf-grid: oklch(1 0 0 / 0.045);          /* grid-bg line color (white on dark) */
+    --nf-grid: oklch(1 0 0 / 0.045); /* grid-bg line color (white on dark) */
 
     /* ── neon glow shadows · restrained ────────────────────────────── */
     --nf-glow-primary: 0 0 10px oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.18);
@@ -120,7 +120,7 @@
     /* TL + BR are ALWAYS hexagonal (diagonal chamfer). TR + BL follow  */
     /* the shape preset: hex (chamfered), rect (square, default),       */
     /* round (--nf-round-radius).                                        */
-    --nf-corner-cut: 0.6rem;                 /* overridden per chamfer-sm/md/lg */
+    --nf-corner-cut: 0.6rem; /* overridden per chamfer-sm/md/lg */
     --nf-corner-tl: var(--nf-corner-cut);
     --nf-corner-tr: 0;
     --nf-corner-bl: 0;
@@ -163,28 +163,52 @@
   /* ── ACCENT (theme color) PRESETS ────────────────────────────────────── */
 
   :root[data-nf-accent="cyan"] {
-    --nf-accent-l: 0.87; --nf-accent-c: 0.14; --nf-accent-h: 230; --nf-accent-fg-l: 0.16;
+    --nf-accent-l: 0.87;
+    --nf-accent-c: 0.14;
+    --nf-accent-h: 230;
+    --nf-accent-fg-l: 0.16;
   }
   :root[data-nf-accent="blue"] {
-    --nf-accent-l: 0.45; --nf-accent-c: 0.29; --nf-accent-h: 262; --nf-accent-fg-l: 0.95;
+    --nf-accent-l: 0.45;
+    --nf-accent-c: 0.29;
+    --nf-accent-h: 262;
+    --nf-accent-fg-l: 0.95;
   }
   :root[data-nf-accent="red"] {
-    --nf-accent-l: 0.62; --nf-accent-c: 0.26; --nf-accent-h: 25; --nf-accent-fg-l: 0.985;
+    --nf-accent-l: 0.62;
+    --nf-accent-c: 0.26;
+    --nf-accent-h: 25;
+    --nf-accent-fg-l: 0.985;
   }
   :root[data-nf-accent="acid"] {
-    --nf-accent-l: 0.95; --nf-accent-c: 0.21; --nf-accent-h: 118; --nf-accent-fg-l: 0.17;
+    --nf-accent-l: 0.95;
+    --nf-accent-c: 0.21;
+    --nf-accent-h: 118;
+    --nf-accent-fg-l: 0.17;
   }
   :root[data-nf-accent="hazard"] {
-    --nf-accent-l: 0.93; --nf-accent-c: 0.19; --nf-accent-h: 95; --nf-accent-fg-l: 0.16;
+    --nf-accent-l: 0.93;
+    --nf-accent-c: 0.19;
+    --nf-accent-h: 95;
+    --nf-accent-fg-l: 0.16;
   }
   :root[data-nf-accent="violet"] {
-    --nf-accent-l: 0.7; --nf-accent-c: 0.2; --nf-accent-h: 300; --nf-accent-fg-l: 0.16;
+    --nf-accent-l: 0.7;
+    --nf-accent-c: 0.2;
+    --nf-accent-h: 300;
+    --nf-accent-fg-l: 0.16;
   }
   :root[data-nf-accent="amber"] {
-    --nf-accent-l: 0.82; --nf-accent-c: 0.15; --nf-accent-h: 70; --nf-accent-fg-l: 0.16;
+    --nf-accent-l: 0.82;
+    --nf-accent-c: 0.15;
+    --nf-accent-h: 70;
+    --nf-accent-fg-l: 0.16;
   }
   :root[data-nf-accent="signal"] {
-    --nf-accent-l: 0.95; --nf-accent-c: 0.005; --nf-accent-h: 250; --nf-accent-fg-l: 0.16;
+    --nf-accent-l: 0.95;
+    --nf-accent-c: 0.005;
+    --nf-accent-h: 250;
+    --nf-accent-fg-l: 0.16;
   }
 
   /* ── CHART PALETTE PRESETS ───────────────────────────────────────────── */
@@ -218,25 +242,25 @@
     --chart-5: oklch(0.3 0.005 250);
   }
   :root[data-nf-chart="ember"] {
-    --chart-1: oklch(0.72 0.19 40);          /* molten orange  */
-    --chart-2: oklch(0.8 0.15 80);           /* amber          */
-    --chart-3: oklch(0.62 0.26 25);          /* hot red        */
-    --chart-4: oklch(0.75 0.2 65);           /* ember gold     */
-    --chart-5: oklch(0.5 0.18 20);           /* rust           */
+    --chart-1: oklch(0.72 0.19 40); /* molten orange  */
+    --chart-2: oklch(0.8 0.15 80); /* amber          */
+    --chart-3: oklch(0.62 0.26 25); /* hot red        */
+    --chart-4: oklch(0.75 0.2 65); /* ember gold     */
+    --chart-5: oklch(0.5 0.18 20); /* rust           */
   }
   :root[data-nf-chart="neon"] {
-    --chart-1: oklch(0.75 0.25 330);         /* magenta        */
-    --chart-2: oklch(0.87 0.14 230);         /* cyan           */
-    --chart-3: oklch(0.93 0.19 110);         /* hazard yellow  */
-    --chart-4: oklch(0.95 0.005 250);        /* signal white   */
-    --chart-5: oklch(0.8 0.18 145);          /* acid lime      */
+    --chart-1: oklch(0.75 0.25 330); /* magenta        */
+    --chart-2: oklch(0.87 0.14 230); /* cyan           */
+    --chart-3: oklch(0.93 0.19 110); /* hazard yellow  */
+    --chart-4: oklch(0.95 0.005 250); /* signal white   */
+    --chart-5: oklch(0.8 0.18 145); /* acid lime      */
   }
   :root[data-nf-chart="ghost"] {
-    --chart-1: oklch(0.55 0.1 250);          /* steel blue     */
-    --chart-2: oklch(0.75 0.07 250);         /* pale blue      */
-    --chart-3: oklch(0.4 0.06 260);          /* slate          */
-    --chart-4: oklch(0.85 0.03 250);         /* ice            */
-    --chart-5: oklch(0.3 0.05 255);          /* deep slate     */
+    --chart-1: oklch(0.55 0.1 250); /* steel blue     */
+    --chart-2: oklch(0.75 0.07 250); /* pale blue      */
+    --chart-3: oklch(0.4 0.06 260); /* slate          */
+    --chart-4: oklch(0.85 0.03 250); /* ice            */
+    --chart-5: oklch(0.3 0.05 255); /* deep slate     */
   }
 
   /* ── SEMANTIC / FEEDBACK palettes (badges · buttons · alerts) ──────────────
@@ -251,13 +275,13 @@
     --info: oklch(0.95 0.21 118);
   }
   :root[data-nf-semantic="hazard"][data-nf-mode="light"] {
-    --destructive: oklch(0.4 0.16 285);      /* deep violet */
+    --destructive: oklch(0.4 0.16 285); /* deep violet */
     --destructive-foreground: oklch(0.985 0.005 285);
-    --success: oklch(0.42 0.14 230);          /* deep cyan */
+    --success: oklch(0.42 0.14 230); /* deep cyan */
     --success-foreground: oklch(0.985 0.005 230);
-    --warning: oklch(0.45 0.22 25);           /* deep red */
+    --warning: oklch(0.45 0.22 25); /* deep red */
     --warning-foreground: oklch(0.985 0.005 25);
-    --info: oklch(0.42 0.18 118);             /* deep acid green */
+    --info: oklch(0.42 0.18 118); /* deep acid green */
     --info-foreground: oklch(0.985 0.005 118);
   }
   :root[data-nf-semantic="cyber"] {
@@ -267,13 +291,13 @@
     --info: oklch(0.45 0.29 262);
   }
   :root[data-nf-semantic="cyber"][data-nf-mode="light"] {
-    --destructive: oklch(0.45 0.22 330);     /* deep magenta */
+    --destructive: oklch(0.45 0.22 330); /* deep magenta */
     --destructive-foreground: oklch(0.985 0.005 330);
-    --success: oklch(0.42 0.14 230);         /* deep cyan */
+    --success: oklch(0.42 0.14 230); /* deep cyan */
     --success-foreground: oklch(0.985 0.005 230);
-    --warning: oklch(0.42 0.18 300);         /* deep purple */
+    --warning: oklch(0.42 0.18 300); /* deep purple */
     --warning-foreground: oklch(0.985 0.005 300);
-    --info: oklch(0.38 0.22 262);            /* deep blue */
+    --info: oklch(0.38 0.22 262); /* deep blue */
     --info-foreground: oklch(0.985 0.005 262);
   }
   :root[data-nf-semantic="acid"] {
@@ -283,13 +307,13 @@
     --info: oklch(0.95 0.21 118);
   }
   :root[data-nf-semantic="acid"][data-nf-mode="light"] {
-    --destructive: oklch(0.42 0.13 145);     /* deep lime */
+    --destructive: oklch(0.42 0.13 145); /* deep lime */
     --destructive-foreground: oklch(0.985 0.005 145);
-    --success: oklch(0.42 0.14 230);         /* deep cyan */
+    --success: oklch(0.42 0.14 230); /* deep cyan */
     --success-foreground: oklch(0.985 0.005 230);
-    --warning: oklch(0.45 0.16 110);         /* deep hazard yellow */
+    --warning: oklch(0.45 0.16 110); /* deep hazard yellow */
     --warning-foreground: oklch(0.985 0.005 110);
-    --info: oklch(0.42 0.18 118);            /* deep acid green */
+    --info: oklch(0.42 0.18 118); /* deep acid green */
     --info-foreground: oklch(0.985 0.005 118);
   }
   :root[data-nf-semantic="ember"] {
@@ -299,13 +323,13 @@
     --info: oklch(0.62 0.2 40);
   }
   :root[data-nf-semantic="ember"][data-nf-mode="light"] {
-    --destructive: oklch(0.45 0.22 25);      /* deep red */
+    --destructive: oklch(0.45 0.22 25); /* deep red */
     --destructive-foreground: oklch(0.985 0.005 25);
-    --success: oklch(0.5 0.16 40);           /* deep orange */
+    --success: oklch(0.5 0.16 40); /* deep orange */
     --success-foreground: oklch(0.985 0.005 40);
-    --warning: oklch(0.5 0.14 70);           /* deep amber */
+    --warning: oklch(0.5 0.14 70); /* deep amber */
     --warning-foreground: oklch(0.985 0.005 70);
-    --info: oklch(0.45 0.16 40);             /* deep ember */
+    --info: oklch(0.45 0.16 40); /* deep ember */
     --info-foreground: oklch(0.985 0.005 40);
   }
   :root[data-nf-semantic="neon"] {
@@ -315,13 +339,13 @@
     --info: oklch(0.9 0.13 145);
   }
   :root[data-nf-semantic="neon"][data-nf-mode="light"] {
-    --destructive: oklch(0.45 0.22 330);     /* deep magenta */
+    --destructive: oklch(0.45 0.22 330); /* deep magenta */
     --destructive-foreground: oklch(0.985 0.005 330);
-    --success: oklch(0.42 0.14 230);         /* deep cyan */
+    --success: oklch(0.42 0.14 230); /* deep cyan */
     --success-foreground: oklch(0.985 0.005 230);
-    --warning: oklch(0.45 0.16 110);         /* deep hazard yellow */
+    --warning: oklch(0.45 0.16 110); /* deep hazard yellow */
     --warning-foreground: oklch(0.985 0.005 110);
-    --info: oklch(0.42 0.13 145);            /* deep neon green */
+    --info: oklch(0.42 0.13 145); /* deep neon green */
     --info-foreground: oklch(0.985 0.005 145);
   }
 
@@ -423,7 +447,6 @@
     :is(.rounded-full, [data-slot="avatar"], [data-slot="badge"], [data-slot="radio"], [data-slot="switch-thumb"], [data-slot="progress"]) {
       border-radius: 0 !important;
     }
-
   }
 
   :root[data-nf-style="nomad"] {
@@ -535,7 +558,7 @@
     --info: oklch(0.45 0.17 40);
     --info-foreground: oklch(0.985 0.005 40);
 
-    --nf-grid: oklch(0 0 0 / 0.07);            /* dark grid lines on light */
+    --nf-grid: oklch(0 0 0 / 0.07); /* dark grid lines on light */
     --nf-panel-shadow: 0 3px 10px oklch(0 0 0 / 0.1);
     --ring: oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.6);
 
@@ -555,13 +578,15 @@
       background: oklch(0 0 0 / 0.2);
     }
     *::-webkit-scrollbar-thumb:hover {
-      background: oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.6);
+      background: oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h)
+        / 0.6);
     }
 
     /* neon text-glow is a dark-theme trick — on light it smears dark glyphs.
        Collapse to a faint deep-accent halo so labels still read crisp. */
     .text-glow {
-      text-shadow: 0 1px 0 oklch(var(--nf-accent-l) var(--nf-accent-c) var(--nf-accent-h) / 0.35);
+      text-shadow: 0 1px 0 oklch(var(--nf-accent-l) var(--nf-accent-c)
+        var(--nf-accent-h) / 0.35);
     }
     .text-glow-destructive {
       text-shadow: 0 1px 0 oklch(from var(--destructive) l c h / 0.4);
@@ -648,7 +673,12 @@
   }
 
   /* headings follow the heading font preset (overridable with font-mono etc.) */
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
   }
 
@@ -711,7 +741,8 @@
   box-shadow: var(--nf-glow-primary), inset 0 1px 0 var(--nf-glass-highlight);
 }
 @utility neon-glow-destructive {
-  box-shadow: var(--nf-glow-destructive), inset 0 1px 0 var(--nf-glass-highlight);
+  box-shadow: var(--nf-glow-destructive), inset 0 1px 0
+    var(--nf-glass-highlight);
 }
 @utility neon-glow-success {
   box-shadow: var(--nf-glow-success), inset 0 1px 0 var(--nf-glass-highlight);
@@ -796,7 +827,6 @@
 
 /* ── industrial texture overlays ───────────────────────────────────────────── */
 
-
 @utility scanlines {
   background-image: repeating-linear-gradient(
     0deg,
@@ -874,8 +904,10 @@
 
 @utility grid-bg-neon {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--primary) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--primary) 5%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--primary) 5%, transparent) 1px,
+    transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--primary) 5%, transparent)
+    1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -1141,7 +1173,7 @@
   }
   90% {
     transform: skewX(5deg);
-}
+  }
   100% {
     transform: skewX(0deg);
   }
@@ -1154,69 +1186,102 @@
   }
   44% {
     text-shadow:
-      calc(0.22em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.28em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.22em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.28em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   50% {
     text-shadow:
-      calc(-0.22em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(0.28em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(-0.22em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(0.28em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   56% {
     text-shadow:
-      calc(0.34em * var(--nf-g, 1.4)) calc(0.14em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.4em * var(--nf-g, 1.4)) calc(-0.08em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.12em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.34em * var(--nf-g, 1.4)) calc(0.14em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.4em * var(--nf-g, 1.4)) calc(-0.08em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.12em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   62% {
     text-shadow:
-      calc(-0.34em * var(--nf-g, 1.4)) calc(-0.14em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(0.4em * var(--nf-g, 1.4)) calc(0.08em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(0.06em * var(--nf-g, 1.4)) calc(0.12em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(-0.34em * var(--nf-g, 1.4)) calc(-0.14em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(0.4em * var(--nf-g, 1.4)) calc(0.08em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(0.06em * var(--nf-g, 1.4)) calc(0.12em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   68% {
     text-shadow:
-      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.08em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.08em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   74% {
     text-shadow:
-      calc(-0.17em * var(--nf-g, 1.4)) calc(-0.07em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(0.2em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.08em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(-0.17em * var(--nf-g, 1.4)) calc(-0.07em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(0.2em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.08em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   80% {
     text-shadow:
-      calc(0.11em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.14em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.11em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.14em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   86% {
     text-shadow:
-      calc(-0.11em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(0.14em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(-0.11em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(0.14em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   91% {
     text-shadow:
-      calc(0.06em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.08em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.06em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.08em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   95% {
     text-shadow:
-      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(0.08em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(0.08em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
   97% {
     text-shadow:
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.04em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.04em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
 }
 @keyframes nf-rgb-split-subtle {
@@ -1227,69 +1292,102 @@
   }
   44% {
     text-shadow:
-      calc(0.11em * var(--nf-g, 1.4)) calc(0.05em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 70%, transparent),
-      calc(-0.14em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 70%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.05em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 80%, transparent);
+      calc(0.11em * var(--nf-g, 1.4)) calc(0.05em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 70%, transparent),
+      calc(-0.14em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 70%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.05em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 80%, transparent);
   }
   50% {
     text-shadow:
-      calc(-0.11em * var(--nf-g, 1.4)) calc(-0.05em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 70%, transparent),
-      calc(0.14em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 70%, transparent),
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.05em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 80%, transparent);
+      calc(-0.11em * var(--nf-g, 1.4)) calc(-0.05em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 70%, transparent),
+      calc(0.14em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 70%, transparent),
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.05em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 80%, transparent);
   }
   56% {
     text-shadow:
-      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 75%, transparent),
-      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 75%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 85%, transparent);
+      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 75%, transparent),
+      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 75%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 85%, transparent);
   }
   62% {
     text-shadow:
-      calc(-0.17em * var(--nf-g, 1.4)) calc(-0.07em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 75%, transparent),
-      calc(0.2em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 75%, transparent),
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 85%, transparent);
+      calc(-0.17em * var(--nf-g, 1.4)) calc(-0.07em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 75%, transparent),
+      calc(0.2em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 75%, transparent),
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 85%, transparent);
   }
   68% {
     text-shadow:
-      calc(0.09em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 80%, transparent),
-      calc(-0.1em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 80%, transparent),
-      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 90%, transparent);
+      calc(0.09em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 80%, transparent),
+      calc(-0.1em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 80%, transparent),
+      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 90%, transparent);
   }
   74% {
     text-shadow:
-      calc(-0.09em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 80%, transparent),
-      calc(0.1em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 80%, transparent),
-      calc(0.02em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 90%, transparent);
+      calc(-0.09em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 80%, transparent),
+      calc(0.1em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 80%, transparent),
+      calc(0.02em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 90%, transparent);
   }
   80% {
     text-shadow:
-      calc(0.06em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 70%, transparent),
-      calc(-0.07em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 70%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.05em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 80%, transparent);
+      calc(0.06em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 70%, transparent),
+      calc(-0.07em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 70%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.05em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 80%, transparent);
   }
   86% {
     text-shadow:
-      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 70%, transparent),
-      calc(0.07em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 70%, transparent),
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.05em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 80%, transparent);
+      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 70%, transparent),
+      calc(0.07em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 70%, transparent),
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.05em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 80%, transparent);
   }
   91% {
     text-shadow:
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 65%, transparent),
-      calc(-0.04em * var(--nf-g, 1.4)) calc(-0.01em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 65%, transparent),
-      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 75%, transparent);
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 65%, transparent),
+      calc(-0.04em * var(--nf-g, 1.4)) calc(-0.01em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 65%, transparent),
+      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 75%, transparent);
   }
   95% {
     text-shadow:
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 65%, transparent),
-      calc(0.04em * var(--nf-g, 1.4)) calc(0.01em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 65%, transparent),
-      calc(0.02em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 75%, transparent);
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 65%, transparent),
+      calc(0.04em * var(--nf-g, 1.4)) calc(0.01em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 65%, transparent),
+      calc(0.02em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 75%, transparent);
   }
   97% {
     text-shadow:
-      calc(0.02em * var(--nf-g, 1.4)) calc(0.01em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.01em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 70%, transparent);
+      calc(0.02em * var(--nf-g, 1.4)) calc(0.01em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.01em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.02em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 70%, transparent);
   }
 }
 /* transient chromatic edge split — pink/cyan/yellow copies flash around the
@@ -1303,69 +1401,102 @@
   }
   44% {
     box-shadow:
-      calc(0.22em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.28em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 70%, transparent);
+      calc(0.22em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.28em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 70%, transparent);
   }
   50% {
     box-shadow:
-      calc(-0.22em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(0.28em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 70%, transparent);
+      calc(-0.22em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(0.28em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 70%, transparent);
   }
   56% {
     box-shadow:
-      calc(0.34em * var(--nf-g, 1.4)) calc(0.14em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 70%, transparent),
-      calc(-0.4em * var(--nf-g, 1.4)) calc(-0.08em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 70%, transparent),
-      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.12em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 80%, transparent);
+      calc(0.34em * var(--nf-g, 1.4)) calc(0.14em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 70%, transparent),
+      calc(-0.4em * var(--nf-g, 1.4)) calc(-0.08em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 70%, transparent),
+      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.12em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 80%, transparent);
   }
   62% {
     box-shadow:
-      calc(-0.34em * var(--nf-g, 1.4)) calc(-0.14em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 70%, transparent),
-      calc(0.4em * var(--nf-g, 1.4)) calc(0.08em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 70%, transparent),
-      calc(0.06em * var(--nf-g, 1.4)) calc(0.12em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 80%, transparent);
+      calc(-0.34em * var(--nf-g, 1.4)) calc(-0.14em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 70%, transparent),
+      calc(0.4em * var(--nf-g, 1.4)) calc(0.08em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 70%, transparent),
+      calc(0.06em * var(--nf-g, 1.4)) calc(0.12em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 80%, transparent);
   }
   68% {
     box-shadow:
-      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 65%, transparent),
-      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 65%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 75%, transparent);
+      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 65%, transparent),
+      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 65%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 75%, transparent);
   }
   74% {
     box-shadow:
-      calc(-0.17em * var(--nf-g, 1.4)) calc(-0.07em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 65%, transparent),
-      calc(0.2em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 65%, transparent),
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 75%, transparent);
+      calc(-0.17em * var(--nf-g, 1.4)) calc(-0.07em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 65%, transparent),
+      calc(0.2em * var(--nf-g, 1.4)) calc(0.04em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 65%, transparent),
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 75%, transparent);
   }
   80% {
     box-shadow:
-      calc(0.11em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.14em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 70%, transparent);
+      calc(0.11em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.14em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.05em * var(--nf-g, 1.4)) calc(-0.1em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 70%, transparent);
   }
   86% {
     box-shadow:
-      calc(-0.11em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(0.14em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 70%, transparent);
+      calc(-0.11em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(0.14em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(0.05em * var(--nf-g, 1.4)) calc(0.1em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 70%, transparent);
   }
   91% {
     box-shadow:
-      calc(0.06em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 55%, transparent),
-      calc(-0.08em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 55%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 65%, transparent);
+      calc(0.06em * var(--nf-g, 1.4)) calc(0.03em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 55%, transparent),
+      calc(-0.08em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 55%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 65%, transparent);
   }
   95% {
     box-shadow:
-      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 55%, transparent),
-      calc(0.08em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 55%, transparent),
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 65%, transparent);
+      calc(-0.06em * var(--nf-g, 1.4)) calc(-0.03em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 55%, transparent),
+      calc(0.08em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 55%, transparent),
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 65%, transparent);
   }
   97% {
     box-shadow:
-      calc(0.03em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-destructive) 50%, transparent),
-      calc(-0.04em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-info) 50%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0 color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.03em * var(--nf-g, 1.4)) calc(0.02em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-destructive) 50%, transparent),
+      calc(-0.04em * var(--nf-g, 1.4)) calc(-0.02em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-info) 50%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) 0 0
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
 }
 @keyframes nf-clip-slice {
@@ -1522,9 +1653,12 @@
 @utility nf-text-split-hover {
   &:hover {
     text-shadow:
-      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-destructive) 60%, transparent),
-      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-info) 60%, transparent),
-      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4)) color-mix(in srgb, var(--color-warning) 60%, transparent);
+      calc(0.17em * var(--nf-g, 1.4)) calc(0.07em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-destructive) 60%, transparent),
+      calc(-0.2em * var(--nf-g, 1.4)) calc(-0.04em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-info) 60%, transparent),
+      calc(-0.03em * var(--nf-g, 1.4)) calc(-0.06em * var(--nf-g, 1.4))
+      color-mix(in srgb, var(--color-warning) 60%, transparent);
   }
 }
 /* transient text split — same chromatic flash but only DURING the hover
@@ -1559,4 +1693,3 @@
 @utility nf-glitch-hard {
   --nf-g: 2.5;
 }
-

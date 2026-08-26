@@ -8,15 +8,15 @@ import { DocsSidebar } from "@/components/docs/DocsSidebar";
 /** Shared layout for all /docs pages — persists the Shell + docs sidebar so
  *  the section nav stays mounted during navigation. */
 export default function DocsLayout({
-	children,
+  children,
 }: {
-	children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-	const pathname = usePathname();
+  const pathname = usePathname();
 
-	return (
-		<Shell active={pathname} sidebar={<DocsSidebar active={pathname} />}>
-			{children}
-		</Shell>
-	);
+  return (
+    <Shell active={pathname} sidebar={<DocsSidebar active={pathname} />}>
+      {children}
+    </Shell>
+  );
 }

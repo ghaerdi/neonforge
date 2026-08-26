@@ -8,21 +8,21 @@ import * as React from "react";
  * attribute so switching genres live-updates consumers without a remount.
  */
 export function useStreetkid(): boolean {
-	const [streetkid, setStreetkid] = React.useState(false);
+  const [streetkid, setStreetkid] = React.useState(false);
 
-	React.useEffect(() => {
-		const read = () =>
-			setStreetkid(document.documentElement.dataset.nfStyle === "streetkid");
-		read();
-		// Re-evaluate whenever data-nf-style changes (genre switch, reset, load).
-		const mo = new MutationObserver(read);
-		mo.observe(document.documentElement, { attributes: true });
-		window.addEventListener("storage", read);
-		return () => {
-			mo.disconnect();
-			window.removeEventListener("storage", read);
-		};
-	}, []);
+  React.useEffect(() => {
+    const read = () =>
+      setStreetkid(document.documentElement.dataset.nfStyle === "streetkid");
+    read();
+    // Re-evaluate whenever data-nf-style changes (genre switch, reset, load).
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true });
+    window.addEventListener("storage", read);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("storage", read);
+    };
+  }, []);
 
-	return streetkid;
+  return streetkid;
 }

@@ -1,11 +1,17 @@
-"use client"
+"use client";
 
-import { CircleCheck, Info, LoaderCircle, OctagonX, TriangleAlert } from "lucide-react"
-import { Toaster as Sonner } from "sonner"
+import {
+  CircleCheck,
+  Info,
+  LoaderCircle,
+  OctagonX,
+  TriangleAlert,
+} from "lucide-react";
+import { Toaster as Sonner } from "sonner";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
-type ToasterProps = React.ComponentProps<typeof Sonner>
+type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ className, ...props }: ToasterProps) => (
   <Sonner
@@ -31,6 +37,6 @@ const Toaster = ({ className, ...props }: ToasterProps) => (
     }}
     {...props}
   />
-)
+);
 
-export { Toaster }
+export { Toaster };

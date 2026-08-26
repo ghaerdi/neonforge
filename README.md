@@ -4,8 +4,8 @@
 
 **Cyberpunk · Industrial · Glass** — a shadcn-style copy-paste component system
 with a modern-minimalist cyberpunk aesthetic. Glassmorphic transparent surfaces,
-chamfered corners, neon glow accents, and hazard-grade utility classes.
-Built on **Tailwind CSS v4** (CSS-first config) + **React 19** (Radix UI).
+chamfered corners, neon glow accents, and hazard-grade utility classes. Built on
+**Tailwind CSS v4** (CSS-first config) + **React 19** (Radix UI).
 
 ## Installation
 
@@ -34,16 +34,16 @@ npx shadcn@latest add ghaerdi/neonforge/button      # one component
 npx shadcn@latest add ghaerdi/neonforge/card ghaerdi/neonforge/dialog ghaerdi/neonforge/tabs
 ```
 
-> The first install prompts to **select a component library** — choose **Radix UI**
-> (Neonforge is built on Radix, so installed components match the registry
+> The first install prompts to **select a component library** — choose **Radix
+> UI** (Neonforge is built on Radix, so installed components match the registry
 > exactly). `ghaerdi/neonforge/all` installs every component; the theme and
-> `lib-utils` are pulled in transitively via `registryDependencies` for whichever
-> components you add.
+> `lib-utils` are pulled in transitively via `registryDependencies` for
+> whichever components you add.
 >
-> > The bare `npx shadcn@latest add ghaerdi/neonforge` (no item) is **not** a valid
-> > form in current shadcn CLI — it treats `ghaerdi/neonforge` as an item on the
-> > default ui.shadcn.com registry and 404s. Always include an item:
-> > `.../neonforge/all`, `.../neonforge/button`, etc.
+>> The bare `npx shadcn@latest add ghaerdi/neonforge` (no item) is **not** a
+>> valid form in current shadcn CLI — it treats `ghaerdi/neonforge` as an item
+>> on the default ui.shadcn.com registry and 404s. Always include an item:
+>> `.../neonforge/all`, `.../neonforge/button`, etc.
 
 Ensure `@import "tailwindcss"` is followed by the theme import in your global
 CSS.
@@ -81,22 +81,22 @@ CSS.
 The Create page builds an 8-axis theme encoded as a compact `?preset=<code>`
 share token. To render installed components with a specific preset:
 
-- Open any page with `?preset=<code>` to apply it live — the theme is
-  strictly URL-driven. No `?preset=` in the URL means the streetkid default;
-  nothing is persisted in the browser.
-- Copy the generated `:root { … }` token block (or download the theme file)
-  from the **Get components** dialog on the Create page and drop it over your
-  project theme.
-
+- Open any page with `?preset=<code>` to apply it live — the theme is strictly
+  URL-driven. No `?preset=` in the URL means the streetkid default; nothing is
+  persisted in the browser.
+- Copy the generated `:root { … }` token block (or download the theme file) from
+  the **Get components** dialog on the Create page and drop it over your project
+  theme.
 
 ## Component inventory
 
-**React (62)** — Radix UI primitives, restyled for the industrial-glass language.
-The full shadcn/ui v4 catalog is covered: button, input, card, dialog,
+**React (62)** — Radix UI primitives, restyled for the industrial-glass
+language. The full shadcn/ui v4 catalog is covered: button, input, card, dialog,
 dropdown-menu, tabs, select, switch, checkbox, slider, avatar, table, toast,
 sidebar, chart, form, calendar, date-picker, data-table, combobox, carousel,
 command, … and more. Every component ships a live demo on the
 `/components/<name>` page of the showcase app.
+
 ## Design system
 
 oklch token set in `styles/theme.css` — dark by default, with a light

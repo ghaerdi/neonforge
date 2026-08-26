@@ -23,7 +23,6 @@ export type TweakableAxis = Exclude<Axis, "style">;
 
 export type StyleMode = "streetkid" | "nomad" | "corpo";
 
-
 export interface AxisMeta {
   id: Axis;
   title: string;
@@ -153,12 +152,37 @@ export const OPTIONS = {
     },
   ],
   semantic: [
-    { value: "default", label: "Default", colors: ["#ff2a4d", "#edff45", "#ffc832", "#00f0ff"], note: "fixed readable red·lime·amber·cyan" },
-    { value: "hazard", label: "Hazard", colors: ["#5b52a3", "#00f0ff", "#ff2a4d", "#edff45"] },
-    { value: "cyber", label: "Cyber", colors: ["#00f0ff", "#a855f7", "#4d7cff", "#ff4dd8"] },
-    { value: "acid", label: "Acid", colors: ["#8dff9e", "#00f0ff", "#fcee0a", "#edff45"] },
-    { value: "ember", label: "Ember", colors: ["#c94f2b", "#ffc832", "#ff2a4d", "#ff8a3c"] },
-    { value: "neon", label: "Neon", colors: ["#ff4dd8", "#00f0ff", "#fcee0a", "#8dff9e"] },
+    {
+      value: "default",
+      label: "Default",
+      colors: ["#ff2a4d", "#edff45", "#ffc832", "#00f0ff"],
+      note: "fixed readable red·lime·amber·cyan",
+    },
+    {
+      value: "hazard",
+      label: "Hazard",
+      colors: ["#5b52a3", "#00f0ff", "#ff2a4d", "#edff45"],
+    },
+    {
+      value: "cyber",
+      label: "Cyber",
+      colors: ["#00f0ff", "#a855f7", "#4d7cff", "#ff4dd8"],
+    },
+    {
+      value: "acid",
+      label: "Acid",
+      colors: ["#8dff9e", "#00f0ff", "#fcee0a", "#edff45"],
+    },
+    {
+      value: "ember",
+      label: "Ember",
+      colors: ["#c94f2b", "#ffc832", "#ff2a4d", "#ff8a3c"],
+    },
+    {
+      value: "neon",
+      label: "Neon",
+      colors: ["#ff4dd8", "#00f0ff", "#fcee0a", "#8dff9e"],
+    },
   ],
   base: [
     { value: "carbon", label: "Carbon", colors: ["#12141a"] },
@@ -254,9 +278,11 @@ export const DEFAULTS: ResolvedSelection = {
   shape: "rect",
 };
 
-
 /** Resolved oklch triplets per preset (L C H) — mirrors theme.css. */
-const BASE_VALUES: Record<OptionValue<"base">, { l: number; c: number; h: number }> = {
+const BASE_VALUES: Record<
+  OptionValue<"base">,
+  { l: number; c: number; h: number }
+> = {
   carbon: { l: 0.11, c: 0.012, h: 250 },
   void: { l: 0.12, c: 0.02, h: 262 },
   steel: { l: 0.115, c: 0.012, h: 230 },
@@ -269,7 +295,7 @@ const ACCENT_VALUES: Record<
   OptionValue<"accent">,
   { l: number; c: number; h: number; fg: number }
 > = {
-	hazard: { l: 0.93, c: 0.19, h: 95, fg: 0.16 },
+  hazard: { l: 0.93, c: 0.19, h: 95, fg: 0.16 },
   cyan: { l: 0.87, c: 0.14, h: 230, fg: 0.16 },
   blue: { l: 0.45, c: 0.29, h: 262, fg: 0.95 },
   red: { l: 0.62, c: 0.26, h: 25, fg: 0.985 },
@@ -348,7 +374,6 @@ const FONT_BODY_VALUES: Record<OptionValue<"fontBody">, string> = {
   "instrument-serif": '"Instrument Serif", ui-serif, Georgia, serif',
 };
 
-
 const SHAPE_VALUES: Record<OptionValue<"shape">, string> = {
   rect:
     "\t--nf-corner-tr: 0;\n\t--nf-corner-bl: 0;\n\t--nf-radius-tr: 0;\n\t--nf-radius-bl: 0;",
@@ -383,8 +408,17 @@ export const STYLE_BUNDLES: Record<StyleMode, StyleBundle> = {
   streetkid: {
     label: "Streetkid",
     tagline: "cyberpunk · sharp · cyan",
-    axis: { semantic: "ember", accent: "cyan", base: "void", chart: "ember", fontBody: "inter", fontHeading: "chakra", shape: "rect" },
-    css: `/* streetkid — tuned up from nomad: crisper blur, slightly stronger glow */
+    axis: {
+      semantic: "ember",
+      accent: "cyan",
+      base: "void",
+      chart: "ember",
+      fontBody: "inter",
+      fontHeading: "chakra",
+      shape: "rect",
+    },
+    css:
+      `/* streetkid — tuned up from nomad: crisper blur, slightly stronger glow */
 \t--nf-blur: 12px;
 \t--radius: 0rem;
 \t--nf-round-radius: 0;
@@ -418,7 +452,15 @@ export const STYLE_BUNDLES: Record<StyleMode, StyleBundle> = {
   nomad: {
     label: "Nomad",
     tagline: "warehouse · industrial · amber",
-    axis: { semantic: "acid", accent: "amber", base: "graphite", chart: "acid", fontBody: "space-grotesk", fontHeading: "rajdhani", shape: "round" },
+    axis: {
+      semantic: "acid",
+      accent: "amber",
+      base: "graphite",
+      chart: "acid",
+      fontBody: "space-grotesk",
+      fontHeading: "rajdhani",
+      shape: "round",
+    },
     css: `/* nomad — the default preset (no meaningful overrides) */
 \t--nf-blur: 18px;
 \t--background: color-mix(in srgb, var(--primary) 9%, oklch(var(--nf-bg-l) var(--nf-bg-c) var(--nf-hue)));
@@ -448,7 +490,15 @@ export const STYLE_BUNDLES: Record<StyleMode, StyleBundle> = {
   corpo: {
     label: "Corpo",
     tagline: "executive · grid · signal",
-    axis: { semantic: "default", accent: "signal", base: "carbon", chart: "reactor", fontBody: "orbitron", fontHeading: "inter", shape: "rect" },
+    axis: {
+      semantic: "default",
+      accent: "signal",
+      base: "carbon",
+      chart: "reactor",
+      fontBody: "orbitron",
+      fontHeading: "inter",
+      shape: "rect",
+    },
     css: `/* corpo — soft glassy, receding borders */
 \t--nf-blur: 20px;
 \t--nf-panel-shadow: 0 20px 60px oklch(0 0 0 / 0.4);
@@ -507,7 +557,12 @@ export function applyTheme(sel: PresetSelection) {
 export function bundledSelection(mode: StyleMode): PresetSelection {
   const bundle = STYLE_BUNDLES[mode];
   const out: PresetSelection = {};
-  for (const [axis, value] of Object.entries(bundle.axis) as [TweakableAxis, string][]) {
+  for (
+    const [axis, value] of Object.entries(bundle.axis) as [
+      TweakableAxis,
+      string,
+    ][]
+  ) {
     out[axis] = value;
   }
   out.style = mode;
@@ -522,26 +577,26 @@ function styleBlock(sel: PresetSelection): string {
 
 /** Copy-pasteable CSS block for a selection (self-contained, no theme.css needed). */
 export function selectionToCss(sel: PresetSelection): string {
-	const r = resolvedSelection(sel);
-	const base = BASE_VALUES[r.base];
-	const accent = ACCENT_VALUES[r.accent];
-	const chart = CHART_VALUES[r.chart];
-	const body = FONT_BODY_VALUES[r.fontBody];
-	const heading = FONT_BODY_VALUES[r.fontHeading];
-	const shape = SHAPE_VALUES[r.shape];
+  const r = resolvedSelection(sel);
+  const base = BASE_VALUES[r.base];
+  const accent = ACCENT_VALUES[r.accent];
+  const chart = CHART_VALUES[r.chart];
+  const body = FONT_BODY_VALUES[r.fontBody];
+  const heading = FONT_BODY_VALUES[r.fontHeading];
+  const shape = SHAPE_VALUES[r.shape];
 
-	const primary = `oklch(${accent.l} ${accent.c} ${accent.h})`;
-	const primaryFg = `oklch(${accent.fg} 0.03 ${accent.h})`;
-	const h = base.h;
-	const bgL = base.l;
-	const bgC = base.c;
+  const primary = `oklch(${accent.l} ${accent.c} ${accent.h})`;
+  const primaryFg = `oklch(${accent.fg} 0.03 ${accent.h})`;
+  const h = base.h;
+  const bgL = base.l;
+  const bgC = base.c;
 
-	/* Resolve var(--primary) / var(--nf-hue) inside the genre style block */
-	const genreCss = styleBlock(sel)
-		.replaceAll("var(--primary)", primary)
-		.replaceAll("var(--nf-hue)", String(h));
+  /* Resolve var(--primary) / var(--nf-hue) inside the genre style block */
+  const genreCss = styleBlock(sel)
+    .replaceAll("var(--primary)", primary)
+    .replaceAll("var(--nf-hue)", String(h));
 
-	return `:root {
+  return `:root {
 	color-scheme: dark;
 
 	/* genre · non-tweakable tokens */
@@ -549,7 +604,7 @@ export function selectionToCss(sel: PresetSelection): string {
 	--nf-hue: ${h};
 	--nf-bg-l: ${bgL};
 	--nf-bg-c: ${bgC};
-${genreCss.split("\n").map(l => "\t" + l).join("\n")}
+${genreCss.split("\n").map((l) => "\t" + l).join("\n")}
 
 	/* primary */
 	--primary: ${primary};
@@ -577,18 +632,18 @@ ${genreCss.split("\n").map(l => "\t" + l).join("\n")}
 	--nf-accent-fg-l: ${accent.fg};
 
 	/* chart palette */
-	--chart-1: oklch(${chart[0].join(' ')});
-	--chart-2: oklch(${chart[1].join(' ')});
-	--chart-3: oklch(${chart[2].join(' ')});
-	--chart-4: oklch(${chart[3].join(' ')});
-	--chart-5: oklch(${chart[4].join(' ')});
+	--chart-1: oklch(${chart[0].join(" ")});
+	--chart-2: oklch(${chart[1].join(" ")});
+	--chart-3: oklch(${chart[2].join(" ")});
+	--chart-4: oklch(${chart[3].join(" ")});
+	--chart-5: oklch(${chart[4].join(" ")});
 
 	/* fonts */
 	--nf-font-heading: ${heading};
 	--nf-font-body: ${body};
 
 	/* corner shape */
-${shape.split('\n').map(l => '\t' + l).join('\n')}
+${shape.split("\n").map((l) => "\t" + l).join("\n")}
 }
 
 :root[data-nf-mode="light"] {

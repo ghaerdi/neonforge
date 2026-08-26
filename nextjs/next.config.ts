@@ -22,7 +22,10 @@ const nextConfig: NextConfig = {
       sonner: path.resolve(here, "node_modules/sonner"),
       "lucide-react": path.resolve(here, "node_modules/lucide-react"),
       recharts: path.resolve(here, "node_modules/recharts"),
-      "@tanstack/react-table": path.resolve(here, "node_modules/@tanstack/react-table"),
+      "@tanstack/react-table": path.resolve(
+        here,
+        "node_modules/@tanstack/react-table",
+      ),
     },
   },
   webpack: (config) => {

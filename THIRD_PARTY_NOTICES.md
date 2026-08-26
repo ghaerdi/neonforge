@@ -1,7 +1,7 @@
 # Third-party notices
 
-Neonforge is built on open-source tools and libraries. Their licenses — and
-any required copyright/permission notices — are reproduced below.
+Neonforge is built on open-source tools and libraries. Their licenses — and any
+required copyright/permission notices — are reproduced below.
 
 ## shadcn/ui (MIT)
 
@@ -34,7 +34,8 @@ SOFTWARE.
 
 ## Lucide (ISC)
 
-Icons (`lucide-react`) are from [Lucide](https://github.com/lucide-icons/lucide).
+Icons (`lucide-react`) are from
+[Lucide](https://github.com/lucide-icons/lucide).
 
 ```
 ISC License

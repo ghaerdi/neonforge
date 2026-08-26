@@ -191,7 +191,6 @@
           "path": "ui/tabs.tsx",
           "type": "registry:ui"
         }
-
       ]
     },
     {
@@ -821,7 +820,6 @@
       ]
     },
     {
-
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
