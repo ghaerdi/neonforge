@@ -44,7 +44,7 @@ export default function HomePage() {
               shadcn component registry — cyberpunk edition
             </p>
             <h1 className="mt-6 max-w-2xl text-4xl font-bold uppercase leading-[1.02] tracking-tight sm:text-6xl">
-              Industrial glass
+              Industrial glass{" "}
               <span className="text-primary">components</span> for the{" "}
               <span className="font-serif lowercase italic">shadcn</span> CLI
             </h1>
